@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Thông tin thành viên câu lạc bộ",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Tên hiển thị" },
+        "email": { "type": "string", "description": "Email" },
+        "photoURL": { "type": "string", "description": "Ảnh đại diện" },
+        "role": { "type": "string", "enum": ["admin", "member"], "description": "Vai trò" },
+        "bibNumber": { "type": "string", "description": "Số BIB" },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Ngày tham gia" }
+      },
+      "required": ["uid", "displayName", "email", "role"]
+    },
+    "Event": {
+      "title": "Running Event",
+      "description": "Sự kiện chạy bộ",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Tên sự kiện" },
+        "description": { "type": "string", "description": "Mô tả sự kiện" },
+        "date": { "type": "string", "format": "date-time", "description": "Thời gian diễn ra" },
+        "location": { "type": "string", "description": "Địa điểm" },
+        "imageUrl": { "type": "string", "description": "Ảnh bìa sự kiện" },
+        "status": { "type": "string", "enum": ["upcoming", "ongoing", "completed"], "description": "Trạng thái" }
+      },
+      "required": ["title", "date", "location", "status"]
+    },
+    "Activity": {
+      "title": "Running Activity",
+      "description": "Hoạt động chạy bộ của thành viên",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID người chạy" },
+        "userName": { "type": "string", "description": "Tên người chạy" },
+        "distance": { "type": "number", "description": "Quãng đường (km)" },
+        "duration": { "type": "number", "description": "Thời gian (phút)" },
+        "date": { "type": "string", "format": "date-time", "description": "Ngày chạy" },
+        "type": { "type": "string", "description": "Loại hoạt động (Chạy bộ, Đi bộ)" }
+      },
+      "required": ["userId", "distance", "duration", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Thông tin cá nhân của thành viên"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Danh sách các sự kiện chạy bộ"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Nhật ký hoạt động của các thành viên"
+    }
+  }
+}
